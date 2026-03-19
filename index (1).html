@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniket Graphics — Graphic Designer Lucknow</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--bg2:#111;--bg3:#1a1a1a;--accent:#ff6b00;--accent2:#ffaa00;--text:#f0ece4;--muted:#888;--border:rgba(255,255,255,0.07);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+.cursor{width:12px;height:12px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+.cursor-ring{width:36px;height:36px;border:1px solid rgba(255,107,0,0.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+nav{position:fixed;top:0;width:100%;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.5rem 4rem;background:linear-gradient(to bottom,rgba(10,10,10,0.97),transparent);}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:3px;color:var(--text);text-decoration:none;}
+.logo span{color:var(--accent);}
+nav ul{list-style:none;display:flex;gap:2.5rem;}
+nav ul a{text-decoration:none;color:var(--muted);font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s;}
+nav ul a:hover{color:var(--accent);}
+.nav-cta{background:var(--accent)!important;color:#000!important;padding:0.5rem 1.2rem;font-weight:500!important;}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4rem 5rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 70% 40%,rgba(255,107,0,0.13) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(255,170,0,0.06) 0%,transparent 60%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:60px 60px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.3);padding:0.4rem 1rem;font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;width:fit-content;}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,12vw,11rem);line-height:0.88;letter-spacing:2px;position:relative;z-index:2;}
+.hero h1 .accent{color:var(--accent);}
+.hero-sub{margin-top:1.8rem;font-size:1rem;color:var(--muted);max-width:440px;line-height:1.75;position:relative;z-index:2;}
+.hero-cta{margin-top:2.5rem;display:flex;gap:1rem;align-items:center;position:relative;z-index:2;flex-wrap:wrap;}
+.btn-primary{background:var(--accent);color:#000;font-weight:500;padding:0.9rem 2.2rem;border:none;cursor:none;font-size:0.83rem;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .15s;display:inline-block;}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);}
+.btn-outline{border:1px solid rgba(255,255,255,0.2);color:var(--text);padding:0.9rem 2.2rem;font-size:0.83rem;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:all .2s;display:inline-block;}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0.9rem 0;background:var(--bg2);}
+.marquee{display:flex;gap:3rem;animation:scroll 22s linear infinite;white-space:nowrap;width:max-content;}
+.marquee span{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:3px;color:var(--muted);}
+.marquee span.dot{color:var(--accent);}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+section{padding:6rem 4rem;}
+.section-label{font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;display:flex;align-items:center;gap:10px;}
+.section-label::before{content:'';display:block;width:28px;height:1px;background:var(--accent);}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,5rem);line-height:0.95;margin-bottom:1rem;letter-spacing:1px;}
+#services{background:var(--bg);}
+.services-intro{color:var(--muted);max-width:500px;font-size:0.95rem;line-height:1.75;margin-bottom:3rem;}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.service-card{background:var(--bg);padding:2.5rem;transition:background .3s;position:relative;overflow:hidden;}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);transition:width .4s ease;}
+.service-card:hover::after{width:100%;}
+.service-card:hover{background:var(--bg3);}
+.service-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:rgba(255,107,0,0.12);line-height:1;margin-bottom:1rem;}
+.service-icon{width:46px;height:46px;border:1px solid rgba(255,107,0,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;}
+.service-card h3{font-size:1.15rem;font-weight:500;margin-bottom:0.6rem;}
+.service-card p{font-size:0.87rem;color:var(--muted);line-height:1.75;}
+.service-price{margin-top:1rem;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);}
+.stats-bar{background:var(--accent);padding:2.5rem 4rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.stat{text-align:center;flex:1;min-width:120px;}
+.stat+.stat{border-left:1px solid rgba(0,0,0,0.15);}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;color:#000;line-height:1;}
+.stat-label{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,0.55);margin-top:0.2rem;}
+#work{background:var(--bg2);}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem;}
+.work-card{position:relative;overflow:hidden;background:var(--bg3);border:1px solid var(--border);cursor:none;}
+.work-card.tall{grid-row:span 2;}
+.work-visual{width:100%;height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.work-card.tall .work-visual{height:100%;min-height:460px;}
+.wv1{background:linear-gradient(135deg,#1a0a00,#2d1200);}
+.wv2{background:linear-gradient(135deg,#0a0a1a,#12122d);}
+.wv3{background:linear-gradient(135deg,#0a1a0a,#122d12);}
+.wv4{background:linear-gradient(135deg,#1a0a0a,#2d1212);}
+.wv5{background:linear-gradient(135deg,#1a1500,#2d2400);}
+.wv6{background:linear-gradient(135deg,#0f0f0f,#1a1a1a);}
+.work-visual svg{width:55%;height:55%;opacity:0.65;}
+.work-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.88);display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;opacity:0;transition:opacity .3s;}
+.work-card:hover .work-overlay{opacity:1;}
+.work-overlay h4{font-size:1rem;font-weight:500;margin-bottom:0.25rem;}
+.work-overlay p{font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem;}
+.work-overlay span{font-size:0.7rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;}
+.work-arrow{position:absolute;top:1.2rem;right:1.2rem;width:34px;height:34px;border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:0.9rem;}
+#process{background:var(--bg);}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:3rem;border:1px solid var(--border);}
+.process-step{padding:2rem 1.5rem;border-right:1px solid var(--border);position:relative;}
+.process-step:last-child{border-right:none;}
+.process-step::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:transparent;transition:background .3s;}
+.process-step:hover::before{background:var(--accent);}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:rgba(255,107,0,0.15);margin-bottom:1rem;}
+.process-step h4{font-size:0.95rem;font-weight:500;margin-bottom:0.6rem;}
+.process-step p{font-size:0.82rem;color:var(--muted);line-height:1.7;}
+#about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3rem;}
+.about-visual{aspect-ratio:1;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.about-visual-text{font-family:'Bebas Neue',sans-serif;font-size:8rem;color:rgba(255,107,0,0.06);letter-spacing:8px;user-select:none;}
+.about-ring{position:absolute;border-radius:50%;}
+.about-ring1{width:65%;height:65%;border:1px solid rgba(255,107,0,0.15);animation:spin 18s linear infinite;}
+.about-ring2{width:85%;height:85%;border:1px dashed rgba(255,107,0,0.06);animation:spin 30s linear infinite reverse;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.about-dot{position:absolute;width:8px;height:8px;background:var(--accent);border-radius:50%;top:calc(50% - 32.5%);left:50%;animation:orbit 18s linear infinite;transform-origin:0 32.5%;}
+@keyframes orbit{from{transform:rotate(0deg) translateX(-4px);}to{transform:rotate(360deg) translateX(-4px);}}
+.about-text p{font-size:0.93rem;color:var(--muted);line-height:1.85;margin-bottom:1.1rem;}
+.about-text h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;margin-bottom:1rem;letter-spacing:1px;}
+.skills-title{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin:1.5rem 0 0.8rem;}
+.skills-list{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.skill-tag{border:1px solid var(--border);padding:0.35rem 0.9rem;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);transition:all .2s;}
+.skill-tag:hover{border-color:var(--accent);color:var(--accent);}
+#testimonials{background:var(--bg);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.testi-card{background:var(--bg2);border:1px solid var(--border);padding:2rem;position:relative;}
+.testi-card::before{content:'"';font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(255,107,0,0.1);position:absolute;top:0.5rem;left:1.5rem;line-height:1;}
+.testi-text{font-size:0.9rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;padding-top:1rem;}
+.testi-author{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,107,0,0.15);border:1px solid rgba(255,107,0,0.3);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--accent);font-weight:500;}
+.testi-name{font-size:0.88rem;font-weight:500;}
+.testi-role{font-size:0.75rem;color:var(--muted);}
+.stars{color:var(--accent);font-size:0.85rem;margin-bottom:0.8rem;}
+#contact{background:var(--bg2);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:3rem;align-items:start;}
+.contact-info h3{font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:0.95;margin-bottom:1.5rem;letter-spacing:1px;}
+.contact-info p{font-size:0.93rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;}
+.contact-detail{display:flex;align-items:center;gap:12px;margin-bottom:1.2rem;text-decoration:none;color:var(--text);transition:color .2s;}
+.contact-detail:hover{color:var(--accent);}
+.contact-icon{width:42px;height:42px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .2s;}
+.contact-detail:hover .contact-icon{border-color:var(--accent);}
+.contact-detail-text small{display:block;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+.contact-detail-text span{font-size:0.9rem;}
+.contact-form{display:flex;flex-direction:column;gap:1rem;}
+.form-group{display:flex;flex-direction:column;gap:0.4rem;}
+.form-group label{font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.form-group input,.form-group textarea,.form-group select{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:0.85rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color .2s;width:100%;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--accent);}
+.form-group textarea{resize:vertical;min-height:100px;}
+.form-group select option{background:var(--bg3);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.btn-submit{background:var(--accent);color:#000;font-weight:500;padding:1rem 2rem;border:none;cursor:none;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;font-family:'DM Sans',sans-serif;transition:background .2s;width:100%;margin-top:0.5rem;}
+.btn-submit:hover{background:var(--accent2);}
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+footer p{font-size:0.75rem;color:var(--muted);letter-spacing:1px;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:3px;color:var(--muted);text-decoration:none;}
+.footer-logo span{color:var(--accent);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--accent);}
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:500;background:#25d366;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.35);transition:transform .2s;}
+.wa-float:hover{transform:scale(1.1);}
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+@media(max-width:768px){
+  nav{padding:1.2rem 1.5rem;}nav ul{display:none;}
+  .hero{padding:0 1.5rem 4rem;}
+  section{padding:4rem 1.5rem;}
+  .services-grid,.work-grid,.testi-grid,.process-grid{grid-template-columns:1fr;}
+  .work-card.tall{grid-row:span 1;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .stats-bar{padding:2rem 1.5rem;}
+  .stat+.stat{border-left:none;}
+  footer{flex-direction:column;text-align:center;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<a class="wa-float" href="https://wa.me/919696842234" target="_blank">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<nav>
+  <a href="#" class="logo">Aniket<span>.</span>Graphics</a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-badge">Available for new projects</div>
+  <h1>ANIKET<br><span class="accent">GRAPHICS</span></h1>
+  <p class="hero-sub">Bold logos, stunning brand identities &amp; powerful designs that make your business unforgettable. Based in Lucknow, serving clients across India.</p>
+  <div class="hero-cta">
+    <a href="#work" class="btn-primary">View My Work</a>
+    <a href="https://wa.me/919696842234" class="btn-outline" target="_blank">WhatsApp Me</a>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>LOGO DESIGN</span><span class="dot">✦</span><span>BRAND IDENTITY</span><span class="dot">✦</span><span>SOCIAL MEDIA</span><span class="dot">✦</span><span>PRINT DESIGN</span><span class="dot">✦</span><span>FLYER &amp; POSTER</span><span class="dot">✦</span><span>BUSINESS CARD</span><span class="dot">✦</span>
+    <span>LOGO DESIGN</span><span class="dot">✦</span><span>BRAND IDENTITY</span><span class="dot">✦</span><span>SOCIAL MEDIA</span><span class="dot">✦</span><span>PRINT DESIGN</span><span class="dot">✦</span><span>FLYER &amp; POSTER</span><span class="dot">✦</span><span>BUSINESS CARD</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="section-label">What I Offer</div>
+  <div class="section-title">MY SERVICES</div>
+  <p class="services-intro">From a single logo to a full brand system — I create professional designs that help your business stand out and attract more customers.</p>
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#ff6b00" stroke-width="1.5"><polygon points="11,2 20,8 20,16 11,20 2,16 2,8"/></svg></div>
+      <h3>Logo Design</h3>
+      <p>Unique, professional logos that represent your brand perfectly. Delivered in all formats — PNG, JPG, PDF, AI, SVG. Ready to use anywhere.</p>
+      <div class="service-price">Starting ₹500 onwards</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#ff6b00" stroke-width="1.5"><rect x="2" y="2" width="18" height="14" rx="1"/><line x1="6" y1="20" x2="16" y2="20"/><line x1="11" y1="16" x2="11" y2="20"/></svg></div>
+      <h3>Social Media Design</h3>
+      <p>Eye-catching posts, reels covers, stories &amp; ad creatives for Instagram, Facebook &amp; YouTube. Get more followers &amp; engagement.</p>
+      <div class="service-price">Starting ₹200 per post</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#ff6b00" stroke-width="1.5"><circle cx="11" cy="11" r="9"/><circle cx="11" cy="11" r="3"/></svg></div>
+      <h3>Brand Identity</h3>
+      <p>Complete brand packages — logo, colors, fonts, business card, letterhead &amp; brand guidelines. Everything to look 100% professional.</p>
+      <div class="service-price">Starting ₹1500 onwards</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#ff6b00" stroke-width="1.5"><rect x="3" y="2" width="16" height="20" rx="1"/><line x1="7" y1="7" x2="15" y2="7"/><line x1="7" y1="11" x2="15" y2="11"/><line x1="7" y1="15" x2="11" y2="15"/></svg></div>
+      <h3>Print Design</h3>
+      <p>Flyers, posters, banners, visiting cards, brochures, menu cards &amp; packaging. Print-ready files delivered on time.</p>
+      <div class="service-price">Starting ₹300 onwards</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar fade-up">
+  <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Clients Served</div></div>
+  <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+  <div class="stat"><div class="stat-num">94%</div><div class="stat-label">Positive Rating</div></div>
+  <div class="stat"><div class="stat-num">94%</div><div class="stat-label">Client Satisfaction</div></div>
+</div>
+
+<section id="work">
+  <div class="section-label">Portfolio</div>
+  <div class="section-title">MY WORK</div>
+  <p style="color:var(--muted);font-size:0.9rem;margin-top:0.5rem;">Yahan apne actual designs add karo — placeholder images hain abhi</p>
+  <div class="work-grid fade-up">
+    <div class="work-card tall">
+      <div class="work-visual wv1">
+        <svg viewBox="0 0 100 100" fill="none"><polygon points="50,10 90,80 10,80" stroke="#ff6b00" stroke-width="1.5" fill="rgba(255,107,0,0.05)"/><circle cx="50" cy="50" r="5" fill="#ff6b00"/></svg>
+      </div>
+      <div class="work-overlay">
+        <div class="work-arrow">↗</div>
+        <h4>Brand Identity Project</h4>
+        <p>Complete brand system with logo, colors &amp; stationery</p>
+        <span>Branding / Logo</span>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-visual wv2">
+        <svg viewBox="0 0 100 100" fill="none"><rect x="20" y="20" width="60" height="60" stroke="#6b6bff" stroke-width="1.5" fill="rgba(107,107,255,0.05)"/></svg>
+      </div>
+      <div class="work-overlay">
+        <div class="work-arrow">↗</div>
+        <h4>Social Media Kit</h4>
+        <p>Instagram post &amp; story templates</p>
+        <span>Social Media</span>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-visual wv3">
+        <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="35" stroke="#6bff6b" stroke-width="1.5" fill="rgba(107,255,107,0.05)"/><circle cx="50" cy="50" r="5" fill="#6bff6b"/></svg>
+      </div>
+      <div class="work-overlay">
+        <div class="work-arrow">↗</div>
+        <h4>Logo Design</h4>
+        <p>Minimal modern logo for client</p>
+        <span>Logo</span>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-visual wv4">
+        <svg viewBox="0 0 100 100" fill="none"><polygon points="50,15 85,35 85,65 50,85 15,65 15,35" stroke="#ff6b6b" stroke-width="1.5" fill="rgba(255,107,107,0.05)"/></svg>
+      </div>
+      <div class="work-overlay">
+        <div class="work-arrow">↗</div>
+        <h4>Event Poster</h4>
+        <p>Large format print design</p>
+        <span>Print Design</span>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-visual wv5">
+        <svg viewBox="0 0 100 100" fill="none"><rect x="15" y="30" width="70" height="40" rx="3" stroke="#ffaa00" stroke-width="1.5" fill="rgba(255,170,0,0.05)"/></svg>
+      </div>
+      <div class="work-overlay">
+        <div class="work-arrow">↗</div>
+        <h4>Business Card</h4>
+        <p>Premium visiting card design</p>
+        <span>Print Design</span>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-visual wv6">
+        <svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="28" stroke="rgba(255,107,0,0.4)" stroke-width="1.5" fill="none"/><text x="50" y="55" text-anchor="middle" font-size="16" fill="rgba(255,107,0,0.5)" font-family="serif" letter-spacing="3">AG</text></svg>
+      </div>
+      <div class="work-overlay">
+        <div class="work-arrow">↗</div>
+        <h4>Monogram Logo</h4>
+        <p>Minimal lettermark design</p>
+        <span>Logo Design</span>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;">
+    <a href="https://www.instagram.com/aniketgraphics_lucknow?igsh=bjFoYnA4bGZmOGQw&utm_source=qr" target="_blank" class="btn-outline">See More on Instagram →</a>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-label">How I Work</div>
+  <div class="section-title">MY PROCESS</div>
+  <div class="process-grid fade-up">
+    <div class="process-step"><div class="step-num">01</div><h4>Brief &amp; Discussion</h4><p>Aapki requirements, brand vision aur preferences WhatsApp ya call pe discuss karte hain.</p></div>
+    <div class="process-step"><div class="step-num">02</div><h4>Concept &amp; Design</h4><p>Brief ke basis pe design concepts banata hoon aur review ke liye present karta hoon.</p></div>
+    <div class="process-step"><div class="step-num">03</div><h4>Revisions</h4><p>Aap 100% satisfied ho jayen tab tak revisions karta hoon — bilkul free mein.</p></div>
+    <div class="process-step"><div class="step-num">04</div><h4>Final Delivery</h4><p>High-resolution files — PNG, PDF, AI, SVG — sabhi formats mein deliver karta hoon.</p></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">WHO I AM</div>
+  <div class="about-grid fade-up">
+    <div class="about-visual">
+      <div class="about-ring about-ring2"></div>
+      <div class="about-ring about-ring1"></div>
+      <div class="about-dot"></div>
+      <div class="about-visual-text">AG</div>
+    </div>
+    <div class="about-text">
+      <h3>ANIKET GRAPHICS</h3>
+      <p>Namaste! Main Aniket hoon — Lucknow based graphic designer with 10+ years of experience. Maine 500+ clients ke liye logos, brand identities, social media designs aur print materials banaye hain.</p>
+      <p>Mera goal hai ki har client ka business professional aur attractive dikh sake — chahe startup ho ya established business. Affordable pricing mein top quality design deliver karna meri specialty hai.</p>
+      <div class="skills-title">Tools I Use</div>
+      <div class="skills-list">
+        <span class="skill-tag">Adobe Illustrator</span>
+        <span class="skill-tag">Photoshop</span>
+        <span class="skill-tag">Canva Pro</span>
+        <span class="skill-tag">CorelDRAW</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">InDesign</span>
+      </div>
+      <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="#contact" class="btn-primary">Hire Me</a>
+        <a href="https://www.instagram.com/aniketgraphics_lucknow?igsh=bjFoYnA4bGZmOGQw&utm_source=qr" target="_blank" class="btn-outline">My Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="section-label">Client Love</div>
+  <div class="section-title">WHAT CLIENTS SAY</div>
+  <div class="testi-grid fade-up">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Aniket ne humara logo bilkul waisa banaya jaise hum chahte the. Bahut professional kaam aur time pe delivery. Highly recommended!</p>
+      <div class="testi-author"><div class="testi-avatar">RK</div><div><div class="testi-name">Rohit Kumar</div><div class="testi-role">Business Owner, Lucknow</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Social media posts ke liye contact kiya — result ekdum amazing! Mere Instagram pe followers aur engagement dono badh gaye. Great work!</p>
+      <div class="testi-author"><div class="testi-avatar">PS</div><div><div class="testi-name">Priya Sharma</div><div class="testi-role">Boutique Owner</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Brand identity package liya — logo, business card, letterhead sab kuch. Ekdum professional output. Price bhi reasonable. Thank you Aniket!</p>
+      <div class="testi-author"><div class="testi-avatar">AM</div><div><div class="testi-name">Amit Mishra</div><div class="testi-role">Restaurant Owner</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">LET'S WORK<br>TOGETHER</div>
+  <div class="contact-grid fade-up">
+    <div class="contact-info">
+      <h3>READY TO START YOUR PROJECT?</h3>
+      <p>Koi bhi design project ke liye contact karein. WhatsApp pe message karo — main 24 ghante ke andar reply karta hoon!</p>
+      <a class="contact-detail" href="https://wa.me/919696842234" target="_blank">
+        <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff6b00"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+        <div class="contact-detail-text"><small>WhatsApp</small><span>+91 96968 42234</span></div>
+      </a>
+      <a class="contact-detail" href="tel:+919696842234">
+        <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff6b00" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg></div>
+        <div class="contact-detail-text"><small>Phone / Call</small><span>+91 96968 42234</span></div>
+      </a>
+      <a class="contact-detail" href="https://www.instagram.com/aniketgraphics_lucknow?igsh=bjFoYnA4bGZmOGQw&utm_source=qr" target="_blank">
+        <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff6b00" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="#ff6b00"/></svg></div>
+        <div class="contact-detail-text"><small>Instagram</small><span>@aniketgraphics_lucknow</span></div>
+      </a>
+      <div class="contact-detail">
+        <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff6b00" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="contact-detail-text"><small>Location</small><span>Lucknow, Uttar Pradesh</span></div>
+      </div>
+      <a class="contact-detail" href="mailto:aniketgraphics.in@gmail.com">
+        <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff6b00" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg></div>
+        <div class="contact-detail-text"><small>Email</small><span>aniketgraphics.in@gmail.com</span></div>
+      </a>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Aapka naam"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 00000 00000"></div>
+      </div>
+      <div class="form-group"><label>Service Required</label>
+        <select><option value="">Select a service</option><option>Logo Design</option><option>Social Media Design</option><option>Brand Identity</option><option>Print Design (Flyer/Poster)</option><option>Business Card</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label>Project Details</label><textarea placeholder="Aapka project ke baare mein batao — kya chahiye, budget, deadline..."></textarea></div>
+      <a href="https://wa.me/919696842234" target="_blank" style="display:block;text-align:center;text-decoration:none;background:var(--accent);color:#000;font-weight:500;padding:1rem 2rem;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;margin-top:0.5rem;transition:background .2s;">Send Message on WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Aniket Graphics. All rights reserved. | Lucknow, India</p>
+  <a href="#" class="footer-logo">Aniket<span>.</span>Graphics</a>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/aniketgraphics_lucknow?igsh=bjFoYnA4bGZmOGQw&utm_source=qr" target="_blank">Instagram</a>
+    <a href="https://wa.me/919696842234" target="_blank">WhatsApp</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+  </div>
+</footer>
+
+<script>
+const cursor=document.getElementById('cursor'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button,.work-card,.service-card,.process-step').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';ring.style.width='52px';ring.style.height='52px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='12px';cursor.style.height='12px';ring.style.width='36px';ring.style.height='36px';});
+});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
